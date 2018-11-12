@@ -23,17 +23,17 @@ The `battery` module displays the current capacity and state (eg. charging) of y
 
 Addressed by `battery`
 
-| option           | typeof  | optional           | default       | description |
-| ---------------- | ------- |:------------------:| ------------- | ----------- |
-| `bat`            | string  | :heavy_check_mark: |               | The battery to monitor, as in `/sys/class/power_supply/` instead of auto detect. |
-| `interval`       | integer | :heavy_check_mark: | 60            | The interval in which the information gets polled. |
-| `states`         | array   | :heavy_check_mark: |               | A number of battery states which get activated on certain capacity levels.<br>See [States](#module-battery-config-states) |
-| `format`         | string  | :heavy_check_mark: | `{capacity}%` | The format, how the time should be displayed. |
-| `format-icons`   | array   | :heavy_check_mark: |               | Based on the current capacity, the corresponding icon gets selected.<br>The order is *low* to *high*. |
-| `max-length`     | integer | :heavy_check_mark: |               | The maximum length in character the module should display. |
-| `on-click`       | string  | :heavy_check_mark: |               | Command to execute when clicked on the module. |
-| `on-scroll-up`   | string  | :heavy_check_mark: |               | Command to execute when scrolling up on the module. |
-| `on-scroll-down` | string  | :heavy_check_mark: |               | Command to execute when scrolling down on the module. |
+| option           | typeof  | default       | description |
+| ---------------- | ------- | ------------- | ----------- |
+| `bat`            | string  |               | The battery to monitor, as in `/sys/class/power_supply/` instead of auto detect. |
+| `interval`       | integer | 60            | The interval in which the information gets polled. |
+| `states`         | array   |               | A number of battery states which get activated on certain capacity levels.<br>See [States](#module-battery-config-states) |
+| `format`         | string  | `{capacity}%` | The format, how the time should be displayed. |
+| `format-icons`   | array   |               | Based on the current capacity, the corresponding icon gets selected.<br>The order is *low* to *high*. |
+| `max-length`     | integer |               | The maximum length in character the module should display. |
+| `on-click`       | string  |               | Command to execute when clicked on the module. |
+| `on-scroll-up`   | string  |               | Command to execute when scrolling up on the module. |
+| `on-scroll-down` | string  |               | Command to execute when scrolling down on the module. |
 
 #### Format replacements:
 
@@ -98,14 +98,14 @@ The `clock` module displays the current date and time.
 
 Addressed by `clock`
 
-| option           | typeof  | optional           | default    | description |
-| ---------------- | ------- |:------------------:| ---------- | ----------- |
-| `interval`       | integer | :heavy_check_mark: | 60         | The interval in which the information gets polled. |
-| `format`         | string  | :heavy_check_mark: | `{:%H:%M}` | The format, how the date and time should be displayed. |
-| `max-length`     | integer | :heavy_check_mark: |            | The maximum length in character the module should display. |
-| `on-click`       | string  | :heavy_check_mark: |            | Command to execute when clicked on the module. |
-| `on-scroll-up`   | string  | :heavy_check_mark: |            | Command to execute when scrolling up on the module. |
-| `on-scroll-down` | string  | :heavy_check_mark: |            | Command to execute when scrolling down on the module. |
+| option           | typeof  | default    | description |
+| ---------------- | ------- | ---------- | ----------- |
+| `interval`       | integer | 60         | The interval in which the information gets polled. |
+| `format`         | string  | `{:%H:%M}` | The format, how the date and time should be displayed. |
+| `max-length`     | integer |            | The maximum length in character the module should display. |
+| `on-click`       | string  |            | Command to execute when clicked on the module. |
+| `on-scroll-up`   | string  |            | Command to execute when scrolling up on the module. |
+| `on-scroll-down` | string  |            | Command to execute when scrolling down on the module. |
 
 For valid format options have a look [here](http://www.cplusplus.com/reference/ctime/strftime/).
 
@@ -130,14 +130,14 @@ The `cpu` module displays the current cpu utilization.
 
 Addressed by `cpu`
 
-| option           | typeof  | optional           | default | description |
-| ---------------- | ------- |:------------------:| ------- | ----------- |
-| `interval`       | integer | :heavy_check_mark: | 10      | The interval in which the information gets polled. |
-| `format`         | string  | :heavy_check_mark: | `{}`    | The format, how information should be displayed. On `{}` data gets inserted. |
-| `max-length`     | integer | :heavy_check_mark: |         | The maximum length in character the module should display. |
-| `on-click`       | string  | :heavy_check_mark: |         | Command to execute when clicked on the module. |
-| `on-scroll-up`   | string  | :heavy_check_mark: |         | Command to execute when scrolling up on the module. |
-| `on-scroll-down` | string  | :heavy_check_mark: |         | Command to execute when scrolling down on the module. |
+| option           | typeof  | default | description |
+| ---------------- | ------- | ------- | ----------- |
+| `interval`       | integer | 10      | The interval in which the information gets polled. |
+| `format`         | string  | `{}`    | The format, how information should be displayed. On `{}` data gets inserted. |
+| `max-length`     | integer |         | The maximum length in character the module should display. |
+| `on-click`       | string  |         | Command to execute when clicked on the module. |
+| `on-scroll-up`   | string  |         | Command to execute when scrolling up on the module. |
+| `on-scroll-down` | string  |         | Command to execute when scrolling down on the module. |
 
 #### Example:
 ```
@@ -160,17 +160,17 @@ The `custom` module displays the output of a script.
 
 Addressed by `custom/<name>`
 
-| option           | typeof  | optional           | default | description |
-| ---------------- | ------- |:------------------:| ------- | ----------- |
+| option           | typeof  | default | description |
+| ---------------- | ------- | ------- | ----------- |
 | `exec`           | string  |                    |         | The path to the script, which should be executed. |
-| `exec-if`        | string  | :heavy_check_mark: |         | The path to an script, which determines if the script in `exec` should be executed.<br>`exec` will be executed if the exit code of `exec-if` equals 0. |
-| `return-type`    | string  | :heavy_check_mark: |         | See [`return-type`](#module-custom-config-return-type) |
-| `interval`       | integer | :heavy_check_mark: |         | The interval in which the information gets polled.<br>If no `interval` is defined, it is assumed that the out script loops it self. |
-| `format`         | string  | :heavy_check_mark: | `{}`    | The format, how information should be displayed. On `{}` data gets inserted. |
-| `max-length`     | integer | :heavy_check_mark: |         | The maximum length in character the module should display. |
-| `on-click`       | string  | :heavy_check_mark: |         | Command to execute when clicked on the module. |
-| `on-scroll-up`   | string  | :heavy_check_mark: |         | Command to execute when scrolling up on the module. |
-| `on-scroll-down` | string  | :heavy_check_mark: |         | Command to execute when scrolling down on the module. |
+| `exec-if`        | string  |         | The path to an script, which determines if the script in `exec` should be executed.<br>`exec` will be executed if the exit code of `exec-if` equals 0. |
+| `return-type`    | string  |         | See [`return-type`](#module-custom-config-return-type) |
+| `interval`       | integer |         | The interval in which the information gets polled.<br>If no `interval` is defined, it is assumed that the out script loops it self. |
+| `format`         | string  | `{}`    | The format, how information should be displayed. On `{}` data gets inserted. |
+| `max-length`     | integer |         | The maximum length in character the module should display. |
+| `on-click`       | string  |         | Command to execute when clicked on the module. |
+| `on-scroll-up`   | string  |         | Command to execute when scrolling up on the module. |
+| `on-scroll-down` | string  |         | Command to execute when scrolling down on the module. |
 
 <a name="module-custom-config-return-type"></a>
 
@@ -208,14 +208,14 @@ The `memory` module displays the current memory utilization.
 
 Addressed by `memory`
 
-| option           | typeof  | optional           | default | description |
-| ---------------- | ------- |:------------------:| ------- | ----------- |
-| `interval`       | integer | :heavy_check_mark: | 30      | The interval in which the information gets polled. |
-| `format`         | string  | :heavy_check_mark: | `{}`    | The format, how information should be displayed. On `{}` data gets inserted. |
-| `max-length`     | integer | :heavy_check_mark: |         | The maximum length in character the module should display. |
-| `on-click`       | string  | :heavy_check_mark: |         | Command to execute when clicked on the module. |
-| `on-scroll-up`   | string  | :heavy_check_mark: |         | Command to execute when scrolling up on the module. |
-| `on-scroll-down` | string  | :heavy_check_mark: |         | Command to execute when scrolling down on the module. |
+| option           | typeof  | default | description |
+| ---------------- | ------- | ------- | ----------- |
+| `interval`       | integer | 30      | The interval in which the information gets polled. |
+| `format`         | string  | `{}`    | The format, how information should be displayed. On `{}` data gets inserted. |
+| `max-length`     | integer |         | The maximum length in character the module should display. |
+| `on-click`       | string  |         | Command to execute when clicked on the module. |
+| `on-scroll-up`   | string  |         | Command to execute when scrolling up on the module. |
+| `on-scroll-down` | string  |         | Command to execute when scrolling down on the module. |
 
 #### Example:
 ```
@@ -238,17 +238,17 @@ The `network` module displays information about the current network connections.
 
 Addressed by `network`
 
-| option                | typeof  | optional           | default    | description |
-| --------------------- | ------- |:------------------:| ---------- | ----------- |
-| `interface`           | string  | :heavy_check_mark: |            | Use the defined interface instead of auto detection. |
-| `format`              | string  | :heavy_check_mark: | `{ifname}` | The format, how information should be displayed.<br>This format is used when other formats aren't specified. |
-| `format-ethernet`     | string  | :heavy_check_mark: |            | This format is used when a ethernet interface is displayed. |
-| `format-wifi`         | string  | :heavy_check_mark: |            | This format is used when a wireless interface is displayed. |
-| `format-disconnected` | string  | :heavy_check_mark: |            | This format is used when the displayed interface is disconnected. |
-| `max-length`          | integer | :heavy_check_mark: |            | The maximum length in character the module should display. |
-| `on-click`            | string  | :heavy_check_mark: |            | Command to execute when clicked on the module. |
-| `on-scroll-up`        | string  | :heavy_check_mark: |            | Command to execute when scrolling up on the module. |
-| `on-scroll-down`      | string  | :heavy_check_mark: |            | Command to execute when scrolling down on the module. |
+| option                | typeof  | default    | description |
+| --------------------- | ------- | ---------- | ----------- |
+| `interface`           | string  |            | Use the defined interface instead of auto detection. |
+| `format`              | string  | `{ifname}` | The format, how information should be displayed.<br>This format is used when other formats aren't specified. |
+| `format-ethernet`     | string  |            | This format is used when a ethernet interface is displayed. |
+| `format-wifi`         | string  |            | This format is used when a wireless interface is displayed. |
+| `format-disconnected` | string  |            | This format is used when the displayed interface is disconnected. |
+| `max-length`          | integer |            | The maximum length in character the module should display. |
+| `on-click`            | string  |            | Command to execute when clicked on the module. |
+| `on-scroll-up`        | string  |            | Command to execute when scrolling up on the module. |
+| `on-scroll-down`      | string  |            | Command to execute when scrolling down on the module. |
 
 #### Format replacements:
 
@@ -283,18 +283,18 @@ Additionally you can control the volume by scrolling *up* or *down* while the cu
 
 ### Config
 
-| option             | typeof  | optional           | default     | description |
-| ------------------ | ------- |:------------------:| ----------- | ----------- |
-| `interface`        | string  | :heavy_check_mark: |             | Use the defined interface instead of auto detection. |
-| `format`           | string  | :heavy_check_mark: | `{volume}%` | The format, how information should be displayed.<br>This format is used when other formats aren't specified. |
-| `format-bluetooth` | string  | :heavy_check_mark: |             | This format is used when using bluetooth speakers. |
-| `format-muted`     | string  | :heavy_check_mark: |             | This format is used when the sound is muted. |
-| `format-icons`     | array   | :heavy_check_mark: |             | Based on the current port-name and volume, the corresponding icon gets selected.<br>The order is *low* to *high*. See [`Icons`](#module-pulseaudio-config-icons) |
-| `max-length`       | integer | :heavy_check_mark: |             | The maximum length in character the module should display. |
-| `scroll-step`      | integer | :heavy_check_mark: | 1           | The speed in which to change the volume when scrolling. |
-| `on-click`         | string  | :heavy_check_mark: |             | Command to execute when clicked on the module. |
-| `on-scroll-up`     | string  | :heavy_check_mark: |             | Command to execute when scrolling up on the module.<br>This replaces the default beaviour of volume control. |
-| `on-scroll-down`   | string  | :heavy_check_mark: |             | Command to execute when scrolling down on the module.<br>This replaces the default beaviour of volume control. |
+| option             | typeof  | default     | description |
+| ------------------ | ------- | ----------- | ----------- |
+| `interface`        | string  |             | Use the defined interface instead of auto detection. |
+| `format`           | string  | `{volume}%` | The format, how information should be displayed.<br>This format is used when other formats aren't specified. |
+| `format-bluetooth` | string  |             | This format is used when using bluetooth speakers. |
+| `format-muted`     | string  |             | This format is used when the sound is muted. |
+| `format-icons`     | array   |             | Based on the current port-name and volume, the corresponding icon gets selected.<br>The order is *low* to *high*. See [`Icons`](#module-pulseaudio-config-icons) |
+| `max-length`       | integer |             | The maximum length in character the module should display. |
+| `scroll-step`      | integer | 1           | The speed in which to change the volume when scrolling. |
+| `on-click`         | string  |             | Command to execute when clicked on the module. |
+| `on-scroll-up`     | string  |             | Command to execute when scrolling up on the module.<br>This replaces the default beaviour of volume control. |
+| `on-scroll-down`   | string  |             | Command to execute when scrolling down on the module.<br>This replaces the default beaviour of volume control. |
 
 #### Format replacements:
 
@@ -357,13 +357,13 @@ The `mode` module displays the current binding mode of [sway](https://swaywm.org
 
 Addressed by `sway/mode`
 
-| option           | typeof  | optional           | default | description |
-| ---------------- | ------- |:------------------:| ------- | ----------- |
-| `format`         | string  | :heavy_check_mark: | `{}`    | The format, how information should be displayed. On `{}` data gets inserted. |
-| `max-length`     | integer | :heavy_check_mark: |         | The maximum length in character the module should display. |
-| `on-click`       | string  | :heavy_check_mark: |         | Command to execute when clicked on the module. |
-| `on-scroll-up`   | string  | :heavy_check_mark: |         | Command to execute when scrolling up on the module. |
-| `on-scroll-down` | string  | :heavy_check_mark: |         | Command to execute when scrolling down on the module. |
+| option           | typeof  | default | description |
+| ---------------- | ------- | ------- | ----------- |
+| `format`         | string  | `{}`    | The format, how information should be displayed. On `{}` data gets inserted. |
+| `max-length`     | integer |         | The maximum length in character the module should display. |
+| `on-click`       | string  |         | Command to execute when clicked on the module. |
+| `on-scroll-up`   | string  |         | Command to execute when scrolling up on the module. |
+| `on-scroll-down` | string  |         | Command to execute when scrolling down on the module. |
 
 #### Example:
 ```json
@@ -385,13 +385,13 @@ The `window` module displays the title of the currently focused window in [sway]
 
 Addressed by `sway/window`
 
-| option           | typeof  | optional           | default | description |
-| ---------------- | ------- |:------------------:| ------- | ----------- |
-| `format`         | string  | :heavy_check_mark: | `{}`    | The format, how information should be displayed. On `{}` data gets inserted. |
-| `max-length`     | integer | :heavy_check_mark: |         | The maximum length in character the module should display. |
-| `on-click`       | string  | :heavy_check_mark: |         | Command to execute when clicked on the module. |
-| `on-scroll-up`   | string  | :heavy_check_mark: |         | Command to execute when scrolling up on the module. |
-| `on-scroll-down` | string  | :heavy_check_mark: |         | Command to execute when scrolling down on the module. |
+| option           | typeof  | default | description |
+| ---------------- | ------- | ------- | ----------- |
+| `format`         | string  | `{}`    | The format, how information should be displayed. On `{}` data gets inserted. |
+| `max-length`     | integer |         | The maximum length in character the module should display. |
+| `on-click`       | string  |         | Command to execute when clicked on the module. |
+| `on-scroll-up`   | string  |         | Command to execute when scrolling up on the module. |
+| `on-scroll-down` | string  |         | Command to execute when scrolling down on the module. |
 
 #### Example:
 ```json
@@ -413,12 +413,12 @@ The `workspaces` module displays the currently used workspaces in [sway](https:/
 
 Addressed by `sway/workspaces`
 
-| option           | typeof  | optional           | default  | description |
-| ---------------- | ------- |:------------------:| -------- | ----------- |
-| `all-outputs`    | bool    | :heavy_check_mark: | `false`  | If set to `false`, workspaces will only be shown on the output they are on.<br>If set to `true` all workspaces will be shown on every outout. |
-| `format`         | string  | :heavy_check_mark: | `{name}` | The format, how information should be displayed. |
-| `format-icons`   | array   | :heavy_check_mark: |          | Based on the workspace name and state, the corresponding icon gets selected.<br>See [`Icons`](#module-workspaces-config-icons) |
-| `disable-scroll` | bool    | :heavy_check_mark: | `false`  | If set to `false`, you can scroll to cycle through workspaces.<br>If set to `true` this behaviour is disabled. |
+| option           | typeof  | default  | description |
+| ---------------- | ------- | -------- | ----------- |
+| `all-outputs`    | bool    | `false`  | If set to `false`, workspaces will only be shown on the output they are on.<br>If set to `true` all workspaces will be shown on every outout. |
+| `format`         | string  | `{name}` | The format, how information should be displayed. |
+| `format-icons`   | array   |          | Based on the workspace name and state, the corresponding icon gets selected.<br>See [`Icons`](#module-workspaces-config-icons) |
+| `disable-scroll` | bool    | `false`  | If set to `false`, you can scroll to cycle through workspaces.<br>If set to `true` this behaviour is disabled. |
 
 #### Format replacements:
 
@@ -469,7 +469,7 @@ Additional to workspace name matching, the following `format-icons` can be set.
 
 ## Tray
 
-:warning: **`tray` is still in beta. There may me bugs. Breaking changes may occur**
+:warning: **`tray` is still in beta. There may me bugs. Breaking changes may occur.**
 
 
 
@@ -477,10 +477,10 @@ Additional to workspace name matching, the following `format-icons` can be set.
 
 Addressed by `sway/window`
 
-| option      | typeof  | optional           | default | description |
-| ----------- | ------- |:------------------:| ------- | ----------- |
-| `icon-size` | integer | :heavy_check_mark: |         | Defines the size of the tray icons. |
-| `spacing`   | integer | :heavy_check_mark: |         | Defines the spaacing between the tray icons. |
+| option      | typeof  | default | description |
+| ----------- | ------- | ------- | ----------- |
+| `icon-size` | integer |         | Defines the size of the tray icons. |
+| `spacing`   | integer |         | Defines the spacing between the tray icons. |
 
 #### Example:
 
