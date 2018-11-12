@@ -19,7 +19,7 @@ If you want to have a second instance of a module, you can suffix it by a '#' an
 
 For example if you want a second battery module, you can add `"battery#bat2"` to your modules.
 
-To configure the newly added module, you than also add an module configuraation with the same name. 
+To configure the newly added module, you than also add a module configuration with the same name. 
 
 This could than look then look something like this *(this is an incomplete example)*:
 ```json
