@@ -163,7 +163,7 @@ Addressed by `custom/<name>`
 | option           | typeof  | optional           | default | description |
 | ---------------- | ------- |:------------------:| ------- | ----------- |
 | `exec`           | string  |                    |         | The path to the script, which should be executed. |
-| `exec-if`        | string  | :heavy_check_mark: |         | TThe path to an script, which determines if the script in `exec` should be executed.<br>`exec` will be executed if the exit code of `exec-if` equals 0. |
+| `exec-if`        | string  | :heavy_check_mark: |         | The path to an script, which determines if the script in `exec` should be executed.<br>`exec` will be executed if the exit code of `exec-if` equals 0. |
 | `return-type`    | string  | :heavy_check_mark: |         | See [`return-type`](#module-custom-config-return-type) |
 | `interval`       | integer | :heavy_check_mark: |         | The interval in which the information gets polled.<br>If no `interval` is defined, it is assumed that the out script loops it self. |
 | `format`         | string  | :heavy_check_mark: | `{}`    | The format, how information should be displayed. On `{}` data gets inserted. |
@@ -417,7 +417,7 @@ Addressed by `sway/workspaces`
 | ---------------- | ------- |:------------------:| -------- | ----------- |
 | `all-outputs`    | bool    | :heavy_check_mark: | `false`  | If set to `false`, workspaces will only be shown on the output they are on.<br>If set to `true` all workspaces will be shown on every outout. |
 | `format`         | string  | :heavy_check_mark: | `{name}` | The format, how information should be displayed. |
-| `format-icons`   | array   | :heavy_check_mark: |          | Based on the workspace name and staate, the corresponding icon gets selected.<br>See [`Icons`](#module-workspaces-config-icons) |
+| `format-icons`   | array   | :heavy_check_mark: |          | Based on the workspace name and state, the corresponding icon gets selected.<br>See [`Icons`](#module-workspaces-config-icons) |
 | `disable-scroll` | bool    | :heavy_check_mark: | `false`  | If set to `false`, you can scroll to cycle through workspaces.<br>If set to `true` this behaviour is disabled. |
 
 #### Format replacements:
