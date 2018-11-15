@@ -2,6 +2,7 @@
 - [What modules are available?](#what-modules-are-available)
 - [How do I add multiple instances of a module?](#how-do-i-add-multiple-instances-of-a-module)
 - [The Workspace-Buttons have a strange hover effect](#the-workspace-buttons-have-a-strange-hover-effect)
+- [How can I generate a debug build?](#how-can-i-generate-a-debug-build)
 
 ***
 
@@ -28,3 +29,9 @@ This can also be fix by adding the following snippet to your `style.css`:
   text-shadow: inherit;
 }
 ```
+
+## How can I generate a debug build?
+
+A debug build can be helpfull when fixing bugs, because it generates a backtrace with debugging symbols.
+
+This can be done with this command: `meson build --buildtype=debug`
